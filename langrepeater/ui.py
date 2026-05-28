@@ -427,7 +427,8 @@ class RichUI:
         console.print()
         for idx in indices:
             sub = subtitles[idx]
-            display_text = self._mask_text(sub.text) if masked else sub.text
+            is_current = idx == current_index
+            display_text = self._mask_text(sub.text) if (masked or not is_current) else sub.text
             is_bm = bool(bookmarks and sub.index in bookmarks)
             is_wt = bool(wrong_transcriptions and sub.index in wrong_transcriptions)
             before, after = _cut_markers(sub.text)
